@@ -232,5 +232,5 @@ public class HelloController {
         place4Label.setText("Waiting...");
         resultLabel.setText("Race Results");
         raceStatusLabel.setText("Ready to race!");
-    }
+    }// test if it is working
 }
