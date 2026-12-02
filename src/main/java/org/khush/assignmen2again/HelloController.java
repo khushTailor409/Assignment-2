@@ -52,6 +52,7 @@ public class HelloController {
 
     @FXML
     private void initialize() {
+        // sets up speed slider
         raceStatusLabel.setText("Ready to race!");
         startButton.setDisable(true);
         speedSlider.setMin(0.5);
@@ -66,13 +67,14 @@ public class HelloController {
                 }
             }
         });
+        // starts events
         startButton.setOnAction(event -> startRace());
         pauseButton.setOnAction(event -> pauseRace());
         resetButton.setOnAction(event -> resetRace());
 
         Platform.runLater(this::showSlideshow);
     }
-
+    // slide show
     private void showSlideshow() {
         AnchorPane root = (AnchorPane) car1.getParent();
         Pane[] cars = {car1, car2, car3, car4};
@@ -102,7 +104,7 @@ public class HelloController {
 
         slideshow.getChildren().addAll(greeting, preview, carName);
         root.getChildren().add(slideshow);
-
+        // sound
         URL soundFile = getClass().getResource("mfcc-intro-intro-music-632943.mp3");
         if (soundFile != null) {
             slideshowSound = new AudioClip(soundFile.toExternalForm());
@@ -111,12 +113,11 @@ public class HelloController {
 
         SnapshotParameters snapshotSettings = new SnapshotParameters();
         snapshotSettings.setFill(Color.TRANSPARENT);
-
+        //handles cars in slideshow
         Timeline slides = new Timeline();
         for (int i = 0; i < cars.length; i++) {
             final int index = i;
             slides.getKeyFrames().add(new KeyFrame(Duration.seconds(i * 1.2), event -> {
-                // The previews are generated directly from the four existing JavaFX cars.
                 preview.setImage(cars[index].snapshot(snapshotSettings, null));
                 carName.setText("Car " + model.getNumber(index) + " - " + model.getColor(index));
             }));
@@ -132,7 +133,7 @@ public class HelloController {
         }));
         slides.play();
     }
-
+    // start race
     @FXML
     private void startRace() {
         if (slideshowPlaying || finishedCount == model.getCarCount()) {
@@ -151,7 +152,7 @@ public class HelloController {
             raceStatusLabel.setText("Race resumed!");
             return;
         }
-
+        // random result
         Pane[] cars = {car1, car2, car3, car4};
         double[] times = {4, 5, 6, 7};
         for (int i = times.length - 1; i > 0; i--) {
@@ -160,7 +161,7 @@ public class HelloController {
             times[i] = times[j];
             times[j] = temp;
         }
-
+        // car animation
         for (int i = 0; i < cars.length; i++) {
             TranslateTransition move = new TranslateTransition();
             move.setNode(cars[i]);
@@ -176,7 +177,7 @@ public class HelloController {
 
         raceStatusLabel.setText("Race started!");
     }
-
+    // finish order
     private void carFinished(int index) {
         Pane[] cars = {car1, car2, car3, car4};
         Label[] places = {place1Label, place2Label, place3Label, place4Label};
